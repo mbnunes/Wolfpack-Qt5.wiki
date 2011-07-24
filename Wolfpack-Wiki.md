@@ -4,7 +4,7 @@ Wolfpack is an Ultima Online(tm) server software.
 
 There also exists an Wolfpack [[Client]].
 
-Wolfpack is [http://en.wikipedia.org/wiki/Open_source open source], free software licensed under the [http://www.fsf.org/licenses/licenses.html GNU General Public License].
+Wolfpack is [Open Source](http://en.wikipedia.org/wiki/Open_source), free software licensed under the [GNU General Public License](http://www.fsf.org/licenses/licenses.html).
 
 > Wolfpack's Mission
 
@@ -13,7 +13,7 @@ Wolfpack is [http://en.wikipedia.org/wiki/Open_source open source], free softwar
 * **Community Focused** -- Prompt support, experienced developers, pleasant attitude
 * **Open Source** -- Open development process, anyone can participate
 * **Feature Rich** -- See [[List of Features]]
-* _Current -- Stay_ on top of recent changes
+* **Current** -- Stay on top of recent changes
  
 | style="width:14em;vertical-align:top;" rowspan="2" |
 <div style="background-color:#eeffff;border:1px solid #ffc9c9;padding:1em;padding-top:0.5em; color: black;width:14em;">
