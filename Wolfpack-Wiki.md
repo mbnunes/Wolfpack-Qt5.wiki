@@ -1,4 +1,4 @@
-'''Welcome to Wolfpack Wiki'''
+**Welcome to Wolfpack Wiki**
 
 Wolfpack is an Ultima Online(tm) server software.
 
@@ -6,14 +6,14 @@ There also exists an Wolfpack [[Client]].
 
 Wolfpack is [http://en.wikipedia.org/wiki/Open_source open source], free software licensed under the [http://www.fsf.org/licenses/licenses.html GNU General Public License].
 
-= Wolfpack's Mission =
+> Wolfpack's Mission
 
-* '''Cross Platform''' -- Runs under both Windows and Unix/Linux
-* '''Extensible Features''' -- Provides high levels of configuration / customization
-* '''Community Focused''' -- Prompt support, experienced developers, pleasant attitude
-* '''Open Source''' -- Open development process, anyone can participate
-* '''Feature Rich''' -- See [[List of Features]]
-* '''Current''' -- Stay on top of recent changes
+* **Cross Platform** -- Runs under both Windows and Unix/Linux
+* **Extensible Features** -- Provides high levels of configuration / customization
+* **Community Focused** -- Prompt support, experienced developers, pleasant attitude
+* **Open Source** -- Open development process, anyone can participate
+* **Feature Rich** -- See [[List of Features]]
+* _Current -- Stay_ on top of recent changes
  
 | style="width:14em;vertical-align:top;" rowspan="2" |
 <div style="background-color:#eeffff;border:1px solid #ffc9c9;padding:1em;padding-top:0.5em; color: black;width:14em;">
