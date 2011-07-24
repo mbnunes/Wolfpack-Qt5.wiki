@@ -14,16 +14,17 @@ Wolfpack is [http://en.wikipedia.org/wiki/Open_source open source], free softwar
 * '''Open Source''' -- Open development process, anyone can participate
 * '''Feature Rich''' -- See [[List of Features]]
 * '''Current''' -- Stay on top of recent changes
-{|style="width:14em;vertical-align:top;" rowspan="2"
-<div style="background-color:#eeffff;border:1px solid #ffc9c9;padding:1em;padding-top:0.5em; color: black;width:14em; margin-top: 0.5em;">
+
+
 '''Support'''
+
 Please use any of the following methods to contact us if you need help with Wolfpack.
-''Message Forums''
-'''[http://www.wpdev.org/phpBB2/ Wolfpack Message Forums]'''
-''Chat Room (IRC)''
-[irc://irc.freenode.net/wolfpack <tt>#wolfpack</tt>]
-</div>
-|}
+
+''Message Forums: '''''[http://www.wpdev.org/phpBB2/ Wolfpack Message Forums]'''
+
+''Chat Room (IRC): ''[irc://irc.freenode.net/wolfpack <tt>#wolfpack</tt>]
+
+
 
 <div style="background-color:#d6f0e2;border:1px solid #ffc9c9;margin:0.3em;padding:1em; color: black;">
 '''Development'''
