@@ -1,5 +1,4 @@
-# Welcome to Wolfpack Wiki  
-
+'''Welcome to Wolfpack Wiki'''
 
 Wolfpack is an Ultima Online(tm) server software.
 
@@ -73,5 +72,3 @@ Please use any of the following methods to contact us if you need help with Wolf
 * [[List of Features]] - Current features
 </div>
 |}
-__NOTOC__
-__NOEDITSECTION__
