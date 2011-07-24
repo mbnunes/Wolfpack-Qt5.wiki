@@ -6,8 +6,7 @@ There also exists an Wolfpack [Client](http://wolfpack.berlios.de/index.php/Clie
 
 Wolfpack is [Open Source](http://en.wikipedia.org/wiki/Open_source), free software licensed under the [GNU General Public License](http://www.fsf.org/licenses/licenses.html).
 
-Wolfpack's Mission
-***
+###Wolfpack's Mission
 
 * **Cross Platform** -- Runs under both Windows and Unix/Linux
 * **Extensible Features** -- Provides high levels of configuration / customization
