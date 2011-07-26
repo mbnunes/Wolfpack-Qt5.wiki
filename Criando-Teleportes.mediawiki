@@ -6,18 +6,18 @@ Este guia irá lhe mostrar como criar e configurar Teleportes.
 
 == Criando Teleportes in game ==
 
-Você pode criar um teleporte usando qualquer item que você pode passar por cima(que nÃ£o bloqueia a sua movimentação). Voc~e deve escolher um item que não tenha basescripts, para evitar efeitos não esperados. Se você não achar um item com o ID desejado, apenas utilize um outro item que não tenha basescripts(por exemplo o wall) e altere seu ID (por 'info' ou 'set id'). Depois de criar o item, adicione o script gate ao item ('addscript gate'). Tenha certeza de estar com seu status de staff([[staff_flag]]) ON e dê um duplo clique no item. No gump, que Ã© apresentado, você pode colocar as coordenadas do target.
-Em seguida feche o gump, e o teleporte estarÃ¡ pronto.
+Você pode criar um teleporte usando qualquer item que você pode passar por cima(que não bloqueia a sua movimentação). Você deve escolher um item que não tenha basescripts, para evitar efeitos não esperados. Se você não achar um item com o ID desejado, apenas utilize um outro item que não tenha basescripts(por exemplo o wall) e altere seu ID (por 'info' ou 'set id'). Depois de criar o item, adicione o script gate ao item ('addscript gate'). Tenha certeza de estar com seu status de staff([[staff_flag]]) ON e dê um duplo clique no item. No gump, que Ã© apresentado, você pode colocar as coordenadas do target.
+Em seguida feche o gump, e o teleporte estará pronto.
 
 === Opçôes para os items do tipo teleporte ===
 Você pode personalizar as características de um teleporte utilizando as seguintes tags:
 
 ;playersonly
-:Se o teleporte tiver esta tag(não importa qual seja o seu valor) o teleporte irá teleportar apenas personagens Players (Animais iram ser teleportados apenas aqueles que estiverem acompanhando(follow) o player). Usualmente para teleportes prÃ³ximos a localização de monstros.
+:Se o teleporte tiver esta tag(não importa qual seja o seu valor) o teleporte irá teleportar apenas personagens Players (Animais iram ser teleportados apenas aqueles que estiverem acompanhando(follow) o player). Usualmente para teleportes próximos a localização de monstros.
 ;silent
 :Se o teleporte tiver esta tag(não importa qual seja o seu valor) o teleporte não irá apresentar a animação(puff) e som.
 ;target
-:Na tag target o target do teleporte serÃ¡ armazenado. Uma forma fácil para alterar o target é usando o gump, que é apresentado quando é dado um duplo clique no teleporte com o status de staff([[staff_flag]]) on.
+:Na tag target o target do teleporte será armazenado. Uma forma fácil para alterar o target é usando o gump, que é apresentado quando é dado um duplo clique no teleporte com o status de staff([[staff_flag]]) on.
 
 == Definindo Teleportes ==
 
