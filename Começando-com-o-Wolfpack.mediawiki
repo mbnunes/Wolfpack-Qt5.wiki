@@ -50,7 +50,7 @@ Terminada a configuracao o Wolfpack esta pronto para ser executado.
 
 == Executando o Wolfpack ==
 
-Depois de tudo intalado e configurado e hora de executar o Wolfpack, se todos os passos foram seguidos corretamente, O Wolfpack devera executar, automaticamente sera criada a conta de Administrador, login: admin e Senha: Admin.
+Depois de tudo intalado e configurado e hora de executar o Wolfpack, se todos os passos foram seguidos corretamente, O Wolfpack devera executar, automaticamente sera criada a conta de Administrador, login: '''admin''' e Senha: '''admin'''.
 Com o Wolfpack executando qualquer player podera conectar-se ao seu servidor.
 
 == Comandos do Administrador ==
@@ -60,7 +60,6 @@ O site do Wolfpack contem uma lista e descricao de todos os [http://doc.wpdev.or
 == Entendendo XML e Python ==
 
 O Wolfpack trabalha com duas tecnologias, XML e Python.
-
 === XML ===
 
 XML (eXtensible Markup Language) e uma recomendacao da W3C para gerar linguagens de marcacao para necessidades especiais. Fonte: [http://pt.wikipedia.org/wiki/XML wikipedia]
@@ -77,16 +76,16 @@ Um exemplo:
  	<tag name="npc_id" value="dog" />
  </item>
 
-A definicao acima e de um cachorro shrinkado. A primeira chave indica o tipo de obejto no caso um Item, diz qual o identificador, ou seja, como sera chamado esse item no mundo. Depois e definido a aparencia do item, '''0x211c''' e o cÃ³digo em hexadecimal de um cachorro shrinkado.
-Depois e feita a definicao do nome do Item '''<name></name>''' o peso '''<weight>''', o preco pelo qual um npc vendor ira pedir pelo item '''<buyprince>''' e uma Tag usada pelo script do item '''<tag>'''
-Nesse item, e definida uma Tag chamada '''<basescripts>''' essa tag e responsagem pela ligacao da definicao XML com um script Python.
-Ã‰ dessa forma que o Wolfpack sabe que aquele item deve usar o tal script.
+A definicao acima e de um cachorro shrinkado. A primeira chave indica o tipo de obejto no caso um Item, diz qual o identificador, ou seja, como sera chamado esse item no mundo. Depois e definido a aparencia do item, '''0x211c''' e o código em hexadecimal de um cachorro shrinkado.
+Depois e feita a definicao do nome do Item '''<name></name>''' o peso '''<weight/>''', o preco pelo qual um npc vendor ira pedir pelo item '''<buyprince/>''' e uma Tag usada pelo script do item '''<tag/>'''
+Nesse item, e definida uma Tag chamada '''<basescripts/>''' essa tag e responsagem pela ligacao da definicao XML com um script Python.
+É dessa forma que o Wolfpack sabe que aquele item deve usar o tal script.
 
 Essa basicamente o funcionamento de uma definicao XML.
 
 === Python ===
 
-Python e uma linguagem de programacao interpretada, interativa, orientada a objetos, de tipagem dinÃ¢mica e forte. Fonte: [http://pt.wikipedia.org/wiki/Python Wikipedia]
+Python e uma linguagem de programacao interpretada, interativa, orientada a objetos, de tipagem dinâmica e forte. Fonte: [http://pt.wikipedia.org/wiki/Python Wikipedia]
 
 Para o Wolfpack e uma linguagem simples e de facil compreencao.
 
@@ -128,3 +127,4 @@ Esse tutorial foi feito de forma basica para ajudar o iniciante no Woflpack, uso
 
 
 --[[User:LastKiller|LastKiller]] 22:31, 15 June 2007 (CEST)
+__NOTOC__ 
