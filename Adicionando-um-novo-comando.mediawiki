@@ -6,7 +6,7 @@ Este How-To vai demonstrar como scriptar um novo comando para ser usado pelos se
 
 == Scriptando o comando ==
 
-Primeiramente crie um novo Script no diretório onde seus scripts estÃ£o e adicine este script em seu index.xml (veja tambêm [[Change already existing Wolfpack scripts without touching standard scripts]]).
+Primeiramente crie um novo Script no diretório onde seus scripts estão e adicione este script em seu index.xml (veja tambêm [[Change already existing Wolfpack scripts without touching standard scripts]]).
 Para scriptar um novo comando você tem que fazer 2 coisas:
 
 Primeiro você tem que scriptar o comando usando o método cujo protótipo é
