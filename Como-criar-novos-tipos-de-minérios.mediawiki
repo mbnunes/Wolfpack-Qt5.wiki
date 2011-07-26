@@ -1,0 +1,104 @@
+[[Category:How To pt-br]]
+
+Bem galera espero que nao se preocupem com os erros de portugues vou tentar evita-los no que for possivel! 
+
+SE POSSIVEL COMPLETEM ESTE TUTORIAL POR FAVOR TEM COISAS AQUI TB QUE NAO ENTENDI MUITO MAS FOI O QUE CONSEGUI ME VIRAR NO WOLFPACK E ACHO QUE JA AJUDA MUITAS PESSOAS!
+
+Vamos comecar a fazer o novo ore pelo XML.
+primeiro voces vao no arquivo: ores.xml que e encontrado na pasta "C:\Wolfpack\definitions\resources" ai iremos criar um ore chamado "dragon" vamos copiar o script pronto do rusty ( pode ser qualquer ore ja pronto no script ):
+
+ <item>
+   <name>dragon</name>
+    <definition>dragon_ore_1</definition>
+    <amount min="1" max="1" />
+    <vein min="10" max="20" quota="28" />
+    <skill min="510" max="610" />
+    <quota>28</quota>
+ </item>
+
+e editar com o que queremos e ao lado esplicaremos as linhas:
+
+ <item> ( abre um novo item no script voltado aos ores )
+   <name>dragon</name> ( nome do ore )
+   <definition>dragon_ore_1</definition> ( definicao do ore )
+   <amount min="2" max="4" /> ( numero minimo e maximo da quantidade do ore tirada  )
+   <vein min="10" max="20" quota="28" /> ( infelizmente nao sei o que esta linha faz estou    pesquisando sobre ela! )
+   <skill min="510" max="610" /> ( numero minimo e maixmo da quantidade de skill )
+   <quota>28</quota> ( nao sei o q faz esta linha! )
+ </item>  ( fecha o item criado anteriormente )
+
+
+depois de criado o ORE vamos criar o INGOT: agora iremos no arquivo ingots.xml "C:\Wolfpack\definitions\resources" e criaremos agora um ingot xamado dragon e roubaremos novamente  o script do rusty ingot XD:
+
+ <item>
+   <name>rusty</name>
+   <definition>rusty_ingot</definition>
+   <skill min="600" max="700" />
+   <modifier type="useamount">2.7</modifier>
+   <modifier type="skill">1.1</modifier>
+   <quota>14</quota>
+ </item>
+
+e editar com o que queremos e ao lado esplicaremos as linhas:
+
+ <item>
+   <name>dragon</name> ( nome do ingot )
+   <definition>dragon_ingot</definition> ( nome da definicao )
+   <skill min="600" max="700" /> ( numero de quantidade de skill minima )
+   <modifier type="useamount">2.7</modifier> ( infelizmente nao sei o que esta linha faz ainda )
+   <modifier type="skill">1.1</modifier> ( infelizmente nao sei o que esta linha faz ainda)
+   quota>14</quota>  ( infelizmente nao sei o que esta linha faz ainda )
+ </item>
+
+agora a parte meia complicada o PYTHON XD sacanagem gente essa parte nao e complicada nao! e ate bem simples vamos ate o arquivo: mining.py na pasta "C:\Wolfpack\scripts\skills" vamos copiar uma linha para mostrar o q cada parte faz msemo ja vir algo explicado no proprio script:
+
+ 'iron': [0, -250, 1007072, 0x0, 34, '#1042853', '#1042692', 1, 5],
+   ('iron') e o nome do ore! ( TEM Q SER O MESMO DO Q ESTA NO ORE.XML E INGOT.XML )
+   ( 0 ) ai e a quantidade de skill entao ai no caso esta que requer zero de mining para axar iron.
+   ( -250 ) e o minimo de skill para axar iron.
+   ( 1007072 ) ( se nao me engano ) e o codigo da msg de sucesso ao minerar para cada novo ore vc vai somando mais um numero ao ultimo maior para dar certo nao testei se o mesmo numero em novo ore da algum erro.
+   (0x0) e o codigo do hues ( cor ) do ore.
+   ( 34 ) e a porcentagem para ele ser encontrado na soma de todas as porcentagens de TODOS os ores tem q dar 100 para q seja dividido corretamente entre os ores!
+   ('#1042853') aki e o nome do ore aki no caso vc pode tem q botar por string mesmo o nome do ore no caso 'dragon ore'.
+   ('#1042692') aki e o nome do ingot aki no caso vc pode tem q botar por string mesmo o nome do ore no caso 'dragon ingot'.
+   ( 1 ) aqui e a quantidade minima para vir no ore qnd for minerado.
+   ( 5 ) aqui e a quantidade maxima para vir no ore qnd for minerado.
+
+BEM GENTE ESQUECI DE MOSTRAR AQUI COMO ADICIONAR OS NOVOS MINERIOS AO MENU ADD.
+
+voce vai ate o script em XML na pasta "C:\Wolfpack\definitions\items\professions" e abram o arquivo miner.xml. Na parte:
+
+ <item id="iron_ingot" inherit="1bf2">
+   <color>0x0</color>
+   <tag name="resname" value="iron" />
+   <category>Professions\Miner\Ingots\Colored\Iron Ingot</category>
+ </item>
+
+ <item id="iron_ore" inherit="19b7">
+   <baseid>19b7</baseid>
+   <category>Professions\Miner\Ore\Iron\Iron Ore 1</category>
+   <tag name="resname" value="iron" />
+ </item>
+
+ <item id="iron_ore_2" inherit="iron_ore">
+   <baseid>19b8</baseid>
+   <id>0x19b8</id>
+   <category>Professions\Miner\Ore\Iron\Iron Ore 2</category>
+ </item>
+
+ <item id="iron_ore_3" inherit="iron_ore">
+   <baseid>19b9</baseid>
+   <id>0x19b9</id>
+   <category>Professions\Miner\Ore\Iron\Iron Ore 3</category>
+ </item>
+
+ <item id="iron_ore_4" inherit="iron_ore">
+   <baseid>19ba</baseid>
+   <id>0x19ba</id>
+   <category>Professions\Miner\Ore\Iron\Iron Ore 3</category>
+ </item>
+
+vc troca tudo q estiver escrito iron para dragon e pronto abrira um botao no menu dos ores e ingots chamado dragon e tudo estara la e depois disso so salvar tudo e mandar ve e prontinhu.
+
+Tutorial
+by Mutilador.
