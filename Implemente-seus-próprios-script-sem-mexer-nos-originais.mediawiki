@@ -41,8 +41,8 @@ Vamos criar um arquivo chamado de "skirt.xml" no nosso diretório "myonwscripts"
  	</item>
  </definitions>
 
-Este item tem valores do item com id 1531 (skirt, definitions/equipment/clothes.xml) '''mais'''nosso script (a tag <basescripts/> adicional faz isso. ''' Tenha cuidado: a tag <basescripts> irá¡ sobrepor todos os basescripts herdados, por isso temos que adicionas o script "equipment" também.''')<br>
-Assim estaremos sempre com nosso script funcioando mesmo que os Desenvolvedores do Wolpack venhma modificar o skirt.<br>
+Este item tem valores do item com id 1531 (skirt, definitions/equipment/clothes.xml) '''mais'''nosso script (a tag <basescripts/> adicional faz isso. ''' Tenha cuidado: a tag <basescripts/> irá sobrepor todos os basescripts herdados, por isso temos que adicionas o script "equipment" também.''')<br/>
+Assim estaremos sempre com nosso script funcioando mesmo que os Desenvolvedores do Wolpack venhma modificar o skirt.<br/>
 Agora temos que somente implementar o nosso "myownscripts/index.xml":
 
  <definitions>
