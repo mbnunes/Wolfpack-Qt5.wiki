@@ -1,5 +1,5 @@
 [[Category:HOWTO]]
-
+__NOTOC__
 = How to customize scripts without touching standard Wolfpack scripts =
 
 I guess you always want to keep updated to Wolfpack script changes (due to bugfixes etc.), but also implement your own changes in standard scripts. So if you edit the standard scripts, there'll be probably an problem everytime you try to update your scripts by using SVN. And to implement these updates in your heavily costumized scripts by hand is always difficult and takes much time.
