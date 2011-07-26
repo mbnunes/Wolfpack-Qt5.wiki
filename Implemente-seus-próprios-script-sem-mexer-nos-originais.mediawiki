@@ -1,0 +1,53 @@
+[[Category:How To pt-br]]
+
+= Implemente seus próprios script sem mexer nos originais =
+
+á‰ interessante náo modificar os scripts padrões do Wolfpack, poderiam ocorrer problemas visto que esses scripts sáo atualizado frequentemente. Para isso iremos criar um novo diretório para coloca nossos "próprios" scripts.
+
+==  Criar seu "próprio" diretório, arquivos e modificar o wolfpack.xml ==
+
+Primeiro precisamos de um diretório para colocar nosos scripts. Vamos chama-lo de "myownscripts". Ele deve ser criado no diretório do Wolfpack.
+
+Segundo passo é criar o nosso "index.xml" no nosso diretório, em que implementamos nossos scripts. Ele deve se parecer com o "definitios/index.xml" dentro do Wolfpack.
+
+Agora vode deve editar o "wolfpack.xml". Procurar por '''"<option key="Definitions""'''. Devemos implementar nosso index.xml para que o Wolfpack pode usa-lo. Coloque '''depois''' do "index.xml" padráo, ficara parecido com isso:
+ <option key="Definitions" value="definitions/index.xml;myownscripts/index.xml" />
+
+== Python Script ==
+
+Vamos assumir que você criou um script para "skirt" que envia a mensagem de sistema "Ola Mundo" quando o player da um duplo click. Crie o arquivo do script no seu diretório (O nome do arquivo será¡ "skirt.py"). Implemente ele no seu "myownscripts/index.xml":
+
+ <definitions>
+     <script>myownscripts.skirt</script>
+ </definitions>
+
+E seu skirt.py deve ser assim:
+ def onUse( char, item ):
+     char.socket.sysmessage( 'Ola Mundo' )
+     return
+
+OK, agora temos um script, mais ainda nao temos a definiá§áo do mesmo.
+
+
+== Definiá§áo do Item ==
+
+Vamos criar um arquivo chamado de "skirt.xml" no nosso diretório "myonwscripts". O arquivo deve conter a definiá§áo do novo Item.
+
+ <definitions>
+ 	<item id="our_skirt" inherit="1531">
+ 		<category>Clothes\Legs\Our Skirt</category>
+ 		<id>0x1516</id>
+ 		<basescripts>equipment,myownscripts.skirt</basescripts>
+ 	</item>
+ </definitions>
+
+Este item tem valores do item com id 1531 (skirt, definitions/equipment/clothes.xml) '''mais'''nosso script (a tag <basescripts> adicional faz isso. ''' Tenha cuidado: a tag <basescripts> irá¡ sobrepor todos os basescripts herdados, por isso temos que adicionas o script "equipment" também.''')<br>
+Assim estaremos sempre com nosso script funcioando mesmo que os Desenvolvedores do Wolpack venhma modificar o skirt.<br>
+Agora temos que somente implementar o nosso "myownscripts/index.xml":
+
+ <definitions>
+ 	<script>myownscripts.skirt</script>
+ 	<include file="myownscripts/skirt.xml" />
+ </definitions>
+
+Agora, depois de recarregar os script, nos podemos adicionar "out_skirt" e teremos a mensagem de sistema "Ola Mundo" quando executarmos um duplo click no item.
