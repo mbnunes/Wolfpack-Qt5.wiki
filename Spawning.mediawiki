@@ -28,6 +28,7 @@ The definition of a spawnregion looks like this:
    <rectangle from="4817,3241" to="4883,3295" map="1" exception="true" />
  </spawnregion>
 </pre>
+
 The first line tells the server, that you are defining a new spawnregion called bear_forest. You can use the name/id of the spawnregion to manipulate this spwanregion in game with the spawnregion-command[http://www.wpdev.org/doc/command_spawnregion.html]. 
 With maxnpcamount in the second line you can define how much npc this spawnregion should contain. With delay you control how often the spawnregion will spawn NPCs. The attributes are given in minutes. npcspercycle controls how many NPCs are spawned every cycle. In this Example the spawnregion will spawn 20 NPCs every 2 to 3 hours, until it contains 600 NPCs.
 
