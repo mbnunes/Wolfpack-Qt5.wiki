@@ -1,0 +1,130 @@
+[[Category:How To pt-br]]
+
+= Comecando com o Wolfpack =
+
+Esse How-To ou Tutorial, fara a iniciacao de um usuario no Wolfpack, passando desde o inicio como download, compilacao, configuracao e scripting.
+
+== Compilar ou Baixar ==
+
+Como o Wolfpack e OpenSource e possivel compila-lo, o processo de compilacao nao e dificil mas e trabalhoso na primeira vez, todos o processo de compilacao pode ser visto no HOW-To: [http://www.wpdev.org/wiki/index.php/Como_Compilar_o_Wolfpack Como Compilar o Wolfpack]
+
+Caso nao voce nao queira compilar o Wolfpack e possivel fazer o download das versoes ja compiladas, o lado ruim e nao estar com a ultima versao do Wolfpack.
+Os ultimos downloads sempre estarao no site do [http://www.wpdev.org Wolfpack] preferencialmente na pagina inicial, atualmente o ultimo build disponivel do Wolfpack e o [http://prdownload.berlios.de/wolfpack/setup-wolfpack-12.9.15.exe Wolfpack-12.9.15].
+
+== Instalando o Wolfpack ==
+
+Caso voce tenha feito o download do Wolfpack, e necessario executar o instalador.
+Depois de instalado, tente executar o '''wolfpack.exe''', caso venha um erro dizendo que uma biblioteca esta faltando como: python24.dll, entao sera necessario a instalacao do Python, se o arquivo que estiver faltanto tiver 24 no final, voce tera que fazer o download do Python 2.4.x.
+O Python esta disponivel no site [http://www.python.org]
+
+Depois de instalado o Python, o Wolfpack esta pronto para ser executado.
+
+== Configurando o Wolfpack ==
+
+Para configurar o seu server e preciso fazer modificoes no arquivo '''wolfpack.xml''' que pode ser aberto com o bloco de notas do windows.
+
+Vamos configurar somente as partes mais basicas do wolfpack.xml. Para uma configuracao avancada siga esse [http://www.wpdev.org/wiki/index.php/Configurando_o_wolfpack.xml Link].
+
+* Para configurar como sera a criacao de contas deve-se modificar a seguinte chave:
+** <option key="Auto Create" value="false" /> 
+*** Se no lugar de '''false''' for colocado '''true''' a criacao se contas sera automatica.
+* Por padrao o Woflpack localiza a instalacao do Ultima Online automaticamente, mas caso isso nao ocorra para definir o local deve-se alterar a chave:
+** <option key="MulPath" value="C:\Ultima\" /> 
+*** Mude '''C:\Ultima\''' para o local onde o Ultima Online esta instalado.
+* Para configurar o nome do servidor, a chave a ser alterada e:
+** <option key="Shard 1" value="Your Shard Name=127.0.0.1,2592" /> 
+*** Mude '''Your shard nome''' para o nome do seu Shard, '''ATENCAO''' nao mude o valor '''Shard 1''', voce pode adiconar varios enderecos para logar no seu shard, caso voce esteja atras de uma NAT voce deve configurar da seguinte maneira:
+  <option key="Shard 1" value="Meu Shard Local=127.0.0.1,2592" /> 
+  <option key="Shard 2" value="Meu Shard na internet=meu_endereco_na_internet.com,2592" /> 
+** Muda o meu_enderco_na_internet.com para o seu IP externo
+* Para modficar as portas de acesso ao seu servidor as seguintes chaves devem ser modificadas:
+** <option key="Gameserver Port" value="2592" /> 
+*** Porta do Gameserver normalmente nao e modificada.	
+** <option key="Loginserver Port" value="2593" /> 
+*** Porta do Loginserver essa e a porta que os players acessarao para logar no shard.
+** <option key="Remoteadmin Port" value="2594" /> 
+*** Porta para administracao externa
+*** Mudando os valores voce modificara as portas, para nao ter problemas com as portas o ideal e nao modificar o padrao, caso voce ainda precise modificar use sempre porta na mesma sequencia, exemplo; 3001,3002,3003.
+
+Terminada a configuracao o Wolfpack esta pronto para ser executado.
+
+== Executando o Wolfpack ==
+
+Depois de tudo intalado e configurado e hora de executar o Wolfpack, se todos os passos foram seguidos corretamente, O Wolfpack devera executar, automaticamente sera criada a conta de Administrador, login: admin e Senha: Admin.
+Com o Wolfpack executando qualquer player podera conectar-se ao seu servidor.
+
+== Comandos do Administrador ==
+
+O site do Wolfpack contem uma lista e descricao de todos os [http://doc.wpdev.org/commands.html Comandos].
+
+== Entendendo XML e Python ==
+
+O Wolfpack trabalha com duas tecnologias, XML e Python.
+
+=== XML ===
+
+XML (eXtensible Markup Language) e uma recomendacao da W3C para gerar linguagens de marcacao para necessidades especiais. Fonte: [http://pt.wikipedia.org/wiki/XML wikipedia]
+Para o Wolfpack a traducao seria: onde todas as definicoes ficam.
+Ja passamos pelo wolfpack.xml onde estao definicoes globais do servidor, as outras definicoes como objetos, npcs entre outras coisas tambem sao feitas e XML. Essa escolhe garante melhor manipulacao dos dados, e uma organizacao muito grande.
+
+Um exemplo:
+ <item id="shrink_dog"> 
+ 	<id>0x211c</id>
+ 	<basescripts>shrink</basescripts>
+ 	<name>dog</name>
+ 	<weight>0.1</weight>
+ 	<buyprice>181</buyprice>
+ 	<tag name="npc_id" value="dog" />
+ </item>
+
+A definicao acima e de um cachorro shrinkado. A primeira chave indica o tipo de obejto no caso um Item, diz qual o identificador, ou seja, como sera chamado esse item no mundo. Depois e definido a aparencia do item, '''0x211c''' e o cÃ³digo em hexadecimal de um cachorro shrinkado.
+Depois e feita a definicao do nome do Item '''<name></name>''' o peso '''<weight>''', o preco pelo qual um npc vendor ira pedir pelo item '''<buyprince>''' e uma Tag usada pelo script do item '''<tag>'''
+Nesse item, e definida uma Tag chamada '''<basescripts>''' essa tag e responsagem pela ligacao da definicao XML com um script Python.
+Ã‰ dessa forma que o Wolfpack sabe que aquele item deve usar o tal script.
+
+Essa basicamente o funcionamento de uma definicao XML.
+
+=== Python ===
+
+Python e uma linguagem de programacao interpretada, interativa, orientada a objetos, de tipagem dinÃ¢mica e forte. Fonte: [http://pt.wikipedia.org/wiki/Python Wikipedia]
+
+Para o Wolfpack e uma linguagem simples e de facil compreencao.
+
+Um exemplo de script em python:
+
+ import wolfpack
+ from wolfpack.consts import *
+ def onUse( char, item ):
+ 	if not item.hastag( "npc_id" ):
+ 		item.delete()
+ 		return 1
+ 	# Needs to be on ourself
+ 	if item.getoutmostchar() != char:
+ 		char.socket.clilocmessage( 500312 ) # You can't reach...
+ 		return 1
+ 	npcid = item.gettag("npc_id")
+ 	npc = wolfpack.addnpc(npcid, char.pos)
+ 	if npc:
+ 		if item.hastag('npc_type') and char.gettag('npc_type') == 'mount':
+ 			char.mount(npc)
+ 		else:
+ 			npc.owner = char
+ 			npc.tamed = True
+ 			npc.wandertype = 0
+ 			npc.direction = char.direction
+ 			npc.update()
+ 			npc.sound(SND_IDLE)
+ 			npc.action(ANIM_CASTDIRECTED)
+ 	item.delete()	
+ 	return True
+
+O Wolfpack tabalha sobre eventos, entao quando um item e usado, ou seja, o player executa um duplo clique, o Woflpack chama o script a partir de evento '''OnUse''' que aqui esta sendo definido.
+Dentro dessa definicao e escrita o processo que deve acontecer quando o player usar o item.
+Esse script "deshrinka" o npc, recriando ele.
+
+== Consideracoes ==
+
+Esse tutorial foi feito de forma basica para ajudar o iniciante no Woflpack, uso do Python e do XML avancado sera adicionado com o tempo.
+
+
+--[[User:LastKiller|LastKiller]] 22:31, 15 June 2007 (CEST)
