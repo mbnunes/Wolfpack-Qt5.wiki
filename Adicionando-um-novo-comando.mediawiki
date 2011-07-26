@@ -1,0 +1,34 @@
+[[Category:How To pt-br]]
+
+= Como adicionar um novo comando =
+
+Este How-To vai demonstrar como scriptar um novo comando para ser usado pelos seus players.
+
+== Scriptando o comando ==
+
+Primeiramente crie um novo Script no diretÃ³rio onde seus scripts estÃ£o e adicine este script em seu index.xml (veja tambÃ©m [[Change already existing Wolfpack scripts without touching standard scripts]]).
+Para scriptar um novo comando vocÃª tem que fazer 2 coisas:
+
+Primeiro vocÃª tem que scriptar o comando usando o mÃ©todo cujo protÃ³tipo Ã©
+ def mycommand(socket, command, arguments):
+
+Segundo vocÃª tem que registrar este mÃ©todo com o ''nome do comando''. VocÃª vai fazer isto chamando o mÃ©todo '''wolfpack.register''' no evento '''onLoad''' em seu script.
+
+Este exemplo demonstra para vocÃª o comando de nome "online". Quando utilizado informarÃ¡ ao player quantos players online estÃ£o atualmente conectados ao servidor:
+
+ import wolfpack
+ 
+ def command_online(socket, command, arguments):
+ 	socket.sysmessage('Existe atualmente %d Players online'%wolfpack.playercount() )
+ 
+ def onLoad():
+ 	wolfpack.registercommand( 'online', command_online)
+
+
+== Dando permissÃµes aos players de utilizarem o comando ==
+
+Quando o comando Ã© scriptado, vocÃª precisa adicionar este comando na Player-ACL (Access Control List/Lista de controle de acesso), caso contrÃ¡rio o servidor irÃ¡ bloquear o acesso ao comando para qualquer Account/Conta abaixo do status de GM(GM-status).
+
+Edite '''definitions/system/access.xml''' e procure por '''<acl id="player" rank="1">'''. Dentro de '''command-group''' adicione a linha:
+
+ <action name="online" permit="true" />
