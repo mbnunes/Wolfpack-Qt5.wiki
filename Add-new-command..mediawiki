@@ -26,5 +26,5 @@ This Example shows you a command with the name "online". When used it tells the 
 
 When the command is scripted, you need to add this command to the Player-ACL (Access Control List), otherwise the server will block access to this command to any Account below GM-status.
 
-Edit "definitions/system/access.xml" and search for <acl id="player" rank="1">. In the command-group add this line:
+Edit "definitions\system\access.xml" and search for <acl id="player" rank="1">. In the command-group add this line:
   <action name="online" permit="true" />
