@@ -1,5 +1,5 @@
 [[Category:HOWTO]]
-__NOTOC__
+
 = How to customize scripts without touching standard Wolfpack scripts =
 
 I guess you always want to keep updated to Wolfpack script changes (due to bugfixes etc.), but also implement your own changes in standard scripts. So if you edit the standard scripts, there'll be probably an problem everytime you try to update your scripts by using SVN. And to implement these updates in your heavily costumized scripts by hand is always difficult and takes much time.
@@ -53,3 +53,4 @@ You can easily create more "override" scripts, but don't forget to include them 
 
 '''Note:'''<br>
 There often need to be functions changed in the Wolfpack scripts in order to implement your own changes (e.g. your change would be simple, but the function is very long). So don't be shy to contact a developer (forum, e-mail) who can split a function into two, so you can implement your changes easily. Don't forget to tell him what you want to change, so he knows what he has to do!
+__NOTOC__
