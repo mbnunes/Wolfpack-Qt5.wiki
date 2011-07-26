@@ -10,7 +10,7 @@ First of all we need a directory to put our scripts in. Let's name this director
 
 The second step is to create our "index.xml" in our directory, where we implement our own scripts. It should look like the  "definitions/index.xml".
 
-Now you must edit your "wolfpack.xml". Search for '''"<option key="Definitions""'''. We must implement our index.xml so Wolfpack can use it. Add it '''after''' the standard "index.xml", so i looks like that:
+Now you must edit your "wolfpack.xml". Search for '''"<option key="Definitions"/>"'''. We must implement our index.xml so Wolfpack can use it. Add it '''after''' the standard "index.xml", so i looks like that:
  <option key="Definitions" value="definitions/index.xml;myownscripts/index.xml" />
 
 == Python Script ==
@@ -43,11 +43,12 @@ We create a file named "skirt.xml" in our "myonwscripts" directory. It contains 
 This item has the values of the item with the item id 1531 (skirt, definitions/equipment/clothes.xml) '''plus''' our script (the additional <basescripts> tags make it. '''Be careful: the <basescripts> tag will overwrite all inherited basescripts, so we need to add the "equipment" script, too.''').<br>
 So we stay up to date if there's any change by the Wolfpack developers referring to the skirt and have our script on the item.<br>
 Now we only need to implement it on our "myownscripts/index.xml":
-
+<pre>
  <definitions>
  	<script>myownscripts.skirt</script>
  	<include file="myownscripts/skirt.xml" />
  </definitions>
+</pre>
 
 Now, after reloading the scripts, we can add "our_skirt" and we will get the system message "Hello World" when double clicking it.
 
