@@ -1,0 +1,34 @@
+[[Category:How To pt-br]]
+
+= Como criar Teleportes =
+
+Este guia irÃ¡ lhe mostrar como criar e configurar Teleportes.
+
+== Criando Teleportes in game ==
+
+VocÃª pode criar um teleporte usando qualquer item que vocÃª pode passar por cima(que nÃ£o bloqueia a sua movimentaÃ§Ã£o). VocÃª deve escolher um item que nÃ£o tenha basescripts, para evitar efeitos nÃ£o esperados. Se vocÃª nÃ£o achar um item com o ID desejado, apenas utilize um outro item que nÃ£o tenha basescripts(por exemplo o wall) e altere seu ID (por 'info' ou 'set id'). Depois de criar o item, adicione o script gate ao item ('addscript gate'). Tenha certeza de estar com seu status de staff([[staff_flag]]) ON e dÃª um duplo clique no item. No gump, que Ã© apresentado, vocÃª pode colocar as coordenadas do target.
+Em seguida feche o gump, e o teleporte estarÃ¡ pronto.
+
+=== OpÃ§Ãµes para os items do tipo teleporte ===
+VocÃª pode personalizar as caracterÃ­sticas de um teleporte utilizando as seguintes tags:
+
+;playersonly
+:Se o teleporte tiver esta tag(nÃ£o importa qual seja o seu valor) o teleporte irÃ¡ teleportar apenas personagens Players (Animais iram ser teleportados apenas aqueles que estiverem acompanhando(follow) o player). Usualmente para teleportes prÃ³ximos a localizaÃ§Ã£o de monstros.
+;silent
+:Se o teleporte tiver esta tag(nÃ£o importa qual seja o seu valor) o teleporte nÃ£o irÃ¡ apresentar a animaÃ§Ã£o(puff) e som.
+;target
+:Na tag target o target do teleporte serÃ¡ armazenado. Uma forma fÃ¡cil para alterar o target Ã© usando o gump, que Ã© apresentado quando Ã© dado um duplo clique no teleporte com o status de staff([[staff_flag]]) on.
+
+== Definindo Teleportes ==
+
+A segunda forma para criar teleportes Ã© definindo-os em um script xml. Bastando apenas adicionar uma linha como esta:
+
+ <teleporter source="source coordinates" destination="target coordinates" /> 
+
+em um arquivo xml que Ã© carregado pelo wolfpack. Se vocÃª deseja que o teleporte funcione nas duas direÃ§Ãµes(indo e voltando) vocÃª pode adicionar o atributo '''bothways=true'''.
+
+Exemplo:
+ <teleporter source="512,1559,0,0" destination="5394,127,0,0" bothways="true" />
+ <teleporter source="5513,176,5,0" destination="5540,187,0,0" />
+
+__NOTOC__ 
