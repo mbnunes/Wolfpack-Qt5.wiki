@@ -6,15 +6,15 @@ Este How-To vai demonstrar como scriptar um novo comando para ser usado pelos se
 
 == Scriptando o comando ==
 
-Primeiramente crie um novo Script no diretÃ³rio onde seus scripts estÃ£o e adicine este script em seu index.xml (veja tambÃ©m [[Change already existing Wolfpack scripts without touching standard scripts]]).
-Para scriptar um novo comando vocÃª tem que fazer 2 coisas:
+Primeiramente crie um novo Script no diretório onde seus scripts estÃ£o e adicine este script em seu index.xml (veja tambêm [[Change already existing Wolfpack scripts without touching standard scripts]]).
+Para scriptar um novo comando você tem que fazer 2 coisas:
 
-Primeiro vocÃª tem que scriptar o comando usando o mÃ©todo cujo protÃ³tipo Ã©
+Primeiro você tem que scriptar o comando usando o método cujo protótipo é
  def mycommand(socket, command, arguments):
 
-Segundo vocÃª tem que registrar este mÃ©todo com o ''nome do comando''. VocÃª vai fazer isto chamando o mÃ©todo '''wolfpack.register''' no evento '''onLoad''' em seu script.
+Segundo você tem que registrar este método com o ''nome do comando''. Você vai fazer isto chamando o método '''wolfpack.register''' no evento '''onLoad''' em seu script.
 
-Este exemplo demonstra para vocÃª o comando de nome "online". Quando utilizado informarÃ¡ ao player quantos players online estÃ£o atualmente conectados ao servidor:
+Este exemplo demonstra para você o comando de nome "online". Quando utilizado informará ao player quantos players online estÃ£o atualmente conectados ao servidor:
 
  import wolfpack
  
@@ -25,9 +25,9 @@ Este exemplo demonstra para vocÃª o comando de nome "online". Quando utilizado
  	wolfpack.registercommand( 'online', command_online)
 
 
-== Dando permissÃµes aos players de utilizarem o comando ==
+== Dando permissões aos players de utilizarem o comando ==
 
-Quando o comando Ã© scriptado, vocÃª precisa adicionar este comando na Player-ACL (Access Control List/Lista de controle de acesso), caso contrÃ¡rio o servidor irÃ¡ bloquear o acesso ao comando para qualquer Account/Conta abaixo do status de GM(GM-status).
+Quando o comando é scriptado, você precisa adicionar este comando na Player-ACL (Access Control List/Lista de controle de acesso), caso contrário o servidor irá bloquear o acesso ao comando para qualquer Account/Conta abaixo do status de GM(GM-status).
 
 Edite '''definitions/system/access.xml''' e procure por '''<acl id="player" rank="1">'''. Dentro de '''command-group''' adicione a linha:
 
