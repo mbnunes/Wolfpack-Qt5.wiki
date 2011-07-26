@@ -24,11 +24,10 @@ Este exemplo demonstra para você o comando de nome "online". Quando utilizado i
  def onLoad():
  	wolfpack.registercommand( 'online', command_online)
 
-
 == Dando permissões aos players de utilizarem o comando ==
 
 Quando o comando é scriptado, você precisa adicionar este comando na Player-ACL (Access Control List/Lista de controle de acesso), caso contrário o servidor irá bloquear o acesso ao comando para qualquer Account/Conta abaixo do status de GM(GM-status).
 
-Edite '''definitions/system/access.xml''' e procure por '''<acl id="player" rank="1">'''. Dentro de '''command-group''' adicione a linha:
+Edite '''definitions/system/access.xml''' e procure por '''<acl id="player" rank="1"/>'''. Dentro de '''command-group''' adicione a linha:
 
  <action name="online" permit="true" />
