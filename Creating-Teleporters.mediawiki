@@ -24,8 +24,8 @@ The second way to create teleporters is to define them in an xml script. Just ad
 <teleporter source="source coordinates" destination="target coordinates" /> to a xml-file that is loaded by wolfpack. If you want the teleporter to work bothways you can add the attribute bothways=true.
 
 Example:
- <teleporter source="512,1559,0,0" destination="5394,127,0,0" bothways="true" />
- <teleporter source="5513,176,5,0" destination="5540,187,0,0" />
+ <pre><teleporter source="512,1559,0,0" destination="5394,127,0,0" bothways="true" />
+ <teleporter source="5513,176,5,0" destination="5540,187,0,0" /></pre>
 
 
 __NOTOC__ 
