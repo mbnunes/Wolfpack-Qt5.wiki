@@ -6,7 +6,6 @@ I guess you always want to keep updated to Wolfpack script changes (due to bugfi
 I'll try to show you this on an example.<br>
 Let's examine you have a vampire race. This race should not be able to eat normal food. So what would you do? Of course, open your food.py script and implement your code in the onUse function. This would work of course, but as mentioned this could lead to errors when updating your scripts (or you could lose your changes when overwriting this file). There's a better way to do this.
 
-
 == First step: Creating needed directory and files ==
 
 Create a new directory in the Wolfpack root, e.g. "myownscripts". In this new directory, create a file named "preload.xml". This file will include all scripts we load before the standard Wolfpack scripts. In your "preload.xml" write the following:
@@ -15,6 +14,7 @@ Create a new directory in the Wolfpack root, e.g. "myownscripts". In this new di
     <script>myownscripts.overrides</script>
 </definition>
 </pre>
+
 Now we need a file named "overrides.py", also in our "myownscripts" directory. This is our python script, where we will implement our changes done in already existing standard Wolfpack scripts. '''(NOTE: You will also need an "__init__.py" file in order to run your scripts successfully (can be empty).)'''
 
 == Second step: Load our new files ==
@@ -24,6 +24,7 @@ Search for the option key '''"Definitions"'''. You must add your "preload.xml" b
 <pre>
 <option key="Definitions" value="myownscripts/preload.xml;definitions/index.xml />
 </pre>
+
 Well done, your server should start now without any error. But we have nothing changed yet.
 
 == Third step: Our changes ==
@@ -41,14 +42,13 @@ Open your "overrides.py" and implement the following code:
      return org_onUsefood(char, item) # return the standard function (we are no vampire, so we can eat normally)
  food.onUse = food_onUse # standard onUse function is overwritten by our new one
 </pre>
+
 This works and you didn't touch the Wolfpack scripts. That's all. Sounds easy, doesn't it?
 
 '''Summary:'''<br>
 If you want to change functions, the script including your new functions which overwrites the existing one must be loaded '''before''' the Wolfpack scripts.<br>
 You can implement all your changes in "overrides.py", but in my opinion it would be difficult to differentiate all your changes.<br>
 You can easily create more "override" scripts, but don't forget to include them in your "preload.xml"
-
-
 
 '''Note:'''<br>
 There often need to be functions changed in the Wolfpack scripts in order to implement your own changes (e.g. your change would be simple, but the function is very long). So don't be shy to contact a developer (forum, e-mail) who can split a function into two, so you can implement your changes easily. Don't forget to tell him what you want to change, so he knows what he has to do!
