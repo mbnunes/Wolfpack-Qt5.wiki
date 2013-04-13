@@ -6,15 +6,15 @@ Esse How-To ou Tutorial, fara a iniciacao de um usuario no Wolfpack, passando de
 
 == Compilar ou Baixar ==
 
-Como o Wolfpack e OpenSource e possivel compila-lo, o processo de compilacao nao e dificil mas e trabalhoso na primeira vez, todos o processo de compilacao pode ser visto no HOW-To: [http://www.wpdev.org/wiki/index.php/Como_Compilar_o_Wolfpack Como Compilar o Wolfpack]
+Como o Wolfpack e OpenSource e possivel compila-lo, o processo de compilacao nao e dificil mas e trabalhoso na primeira vez, todos o processo de compilacao pode ser visto no HOW-To: [https://github.com/Mutilador/Wolfpack/wiki/Como-compilar-o-Wolfpack Como Compilar o Wolfpack]
 
 Caso nao voce nao queira compilar o Wolfpack e possivel fazer o download das versoes ja compiladas, o lado ruim e nao estar com a ultima versao do Wolfpack.
-Os ultimos downloads sempre estarao no site do [http://www.wpdev.org Wolfpack] preferencialmente na pagina inicial, atualmente o ultimo build disponivel do Wolfpack e o [http://prdownload.berlios.de/wolfpack/setup-wolfpack-12.9.15.exe Wolfpack-12.9.15].
+Os ultimos downloads sempre estarao no site do [http://www.wpdev.com.br Wolfpack] preferencialmente na pagina inicial, atualmente o ultimo build disponivel do Wolfpack e o [http://www.wpdev.com.br/downloads/setup-wolfpack-12.9.17.exe Wolfpack-12.9.17].
 
 == Instalando o Wolfpack ==
 
 Caso voce tenha feito o download do Wolfpack, e necessario executar o instalador.
-Depois de instalado, tente executar o '''wolfpack.exe''', caso venha um erro dizendo que uma biblioteca esta faltando como: python24.dll, entao sera necessario a instalacao do Python, se o arquivo que estiver faltanto tiver 24 no final, voce tera que fazer o download do Python 2.4.x.
+Depois de instalado, tente executar o '''wolfpack.exe''', caso venha um erro dizendo que uma biblioteca esta faltando como: python27.dll, entao sera necessario a instalacao do Python, se o arquivo que estiver faltanto tiver 27 no final, voce tera que fazer o download do Python 2.7.x.
 O Python esta disponivel no site [http://www.python.org]
 
 Depois de instalado o Python, o Wolfpack esta pronto para ser executado.
@@ -22,8 +22,6 @@ Depois de instalado o Python, o Wolfpack esta pronto para ser executado.
 == Configurando o Wolfpack ==
 
 Para configurar o seu server e preciso fazer modificoes no arquivo '''wolfpack.xml''' que pode ser aberto com o bloco de notas do windows.
-
-Vamos configurar somente as partes mais basicas do wolfpack.xml. Para uma configuracao avancada siga esse [http://www.wpdev.org/wiki/index.php/Configurando_o_wolfpack.xml Link].
 
 * Para configurar como sera a criacao de contas deve-se modificar a seguinte chave:
 ** <option key="Auto Create" value="false" /> 
@@ -55,7 +53,7 @@ Com o Wolfpack executando qualquer player podera conectar-se ao seu servidor.
 
 == Comandos do Administrador ==
 
-O site do Wolfpack contem uma lista e descricao de todos os [http://doc.wpdev.org/commands.html Comandos].
+O site do Wolfpack contem uma lista e descricao de todos os [http://www.wpdev.com.br/commands.html Comandos].
 
 == Entendendo XML e Python ==
 
@@ -127,4 +125,6 @@ Esse tutorial foi feito de forma basica para ajudar o iniciante no Woflpack, uso
 
 
 --[[User:LastKiller|LastKiller]] 22:31, 15 June 2007 (CEST)
+Atualizado por:
+--[[User:Mutilador|Mutilador]] 14:48, 13 April 2013 (CEST)
 __NOTOC__ 
