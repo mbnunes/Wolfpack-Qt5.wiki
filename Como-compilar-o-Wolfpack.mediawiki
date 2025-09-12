@@ -11,6 +11,7 @@ Nesse HOWTO, nao iremos ver como podemos compilar o Wolfpack a partir do fonte (
 * Precisamos ter antes de tudo o QT 5.5
 * Python 2.7
 * MingW
+* Para instalar o Qt 5.5 no linux moderno: ( https://openssl-library.org/source/old/1.0.2/ )
 
 Para baixar o QT podemos ir na seguinte URL [https://download.qt.io/new_archive/qt/5.5/5.5.1/ QT Opensource] esta e a versao Opensource do QT, deve se pegar a versao para o compilador mingW: qt-win-opensource-4.3.0-mingw.exe ou maior.
 
