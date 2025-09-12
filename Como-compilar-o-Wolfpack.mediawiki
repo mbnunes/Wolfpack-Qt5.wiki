@@ -7,11 +7,12 @@ Nesse HOWTO, nao iremos ver como podemos compilar o Wolfpack a partir do fonte (
 
 == Requisitos ==
 
-* Precisamos ter antes de tudo o QT 4.3.0 ou superior
-* Python 2.6.x, e possivel usar a versao 2.4.x e 2.5.x porem a versao 2.4.x pode apresentar algum problemas. [http://bugs.wpdev.org/view.php?id=29 Crash after many resyncs]
+* C++ 11 ( caso use linux )
+* Precisamos ter antes de tudo o QT 5.5
+* Python 2.7
 * MingW
 
-Para baixar o QT podemos ir na seguinte URL [http://qt.nokia.com/downloads QT Opensource] esta e a versao Opensource do QT, deve se pegar a versao para o compilador mingW: qt-win-opensource-4.3.0-mingw.exe ou maior.
+Para baixar o QT podemos ir na seguinte URL [https://download.qt.io/new_archive/qt/5.5/5.5.1/ QT Opensource] esta e a versao Opensource do QT, deve se pegar a versao para o compilador mingW: qt-win-opensource-4.3.0-mingw.exe ou maior.
 
 O Python pode ser baixado pelo site [http://www.python.org Python]
 
@@ -19,14 +20,14 @@ Se voce pegar o QT para o mingw, nao e necessario fazer download do mesmo, de qu
 
 == Instalando o QT ==
 
-Executa-se o qt-win-opensource-4.3.0-mingw.exe, quando vier a opcao para localizar o mingw, marque a opcao de fazer o download do mingw : Download and Install minimal MinGW installation.
+Executa-se o instalador, quando vier a opcao para localizar o mingw, marque a opcao de fazer o download do mingw : Download and Install minimal MinGW installation.
 Deixar as outras opcoes no padrao.
 Logo apos escolha um mirror, deve aparecer somente uam opcao e de next, com isso a instalacao ira baixar o minGW para sua maquina.
 Confirme as proxima perguntas.
 O QT ira se instalar, assim que for completada a instalacao devemos fazer mais alguns passos:
 
 * 1- Va para o prompt do DOS
-* 2- Execute: cd \QT\4.3.0
+* 2- Execute: cd \QT\5.5
 * 3- Execute: configure -release -fast -plugin-sql-sqlite
 * 4- Apos uma serie de informacoes na tela execute o comando: mingw32-make.exe
 * 5- Espere para completar toda a compilacao do QT, isso demora um pouco dependendo do poder de processamento do seu computador. Assim que terminado passe para o proximo passo.
@@ -57,9 +58,9 @@ Sai do prompt do DOS atual e entre novamente para as variaveis ficarem corretas.
 
 == Instalando o Python ==
 
-A instalacao do Python e bem mais simples, basta executar o instalador e tudo ficara certo, nao existe misterio.
+A instalação eu utilizei o miniconda ou conda, mas voce pode utilizar o venv tambem, instalar o Python 2.7.
 
-=== Configurando os Exports para Python 2.3.x ===
+=== Configurando os Exports para Python 2.7 ===
 
 Provavelmente o MinGW nao devera ter os Exports do Python, isso nao acontece com o Python 2.4.x.
 Para resolver esse problema devemos seguir os passos seguintes:
@@ -86,18 +87,18 @@ Crie um diretorio (pasta) na raiz Unidade C: chamada de "WPFonte", vocE pode usa
 
 Exemplo: C:\WPFonte
 
-=== Pegando os fonte com o SVN ===
+=== Pegando os fonte com o GIT ===
 
 Antes vamos para dentro do diretortio C:\WPFonte por prompt do DOS:
 
 * 1- Execute: C:
 * 2- Execute: CD \WPFonte
 
-A linha de comando para pegar os fontes e scripts do Wolfpack e '''svn checkout svn://svn.berlios.de/wolfpack/trunk/server'''.
+A linha de comando para pegar os fontes e scripts do Wolfpack e '''git clone https://github.com/mbnunes/Wolfpack-Qt5.git'''.
 Porem sempre digitar todo esse comando e chato para isso vamos criar um arquivo Batch:
 
 Em prompt do DOS:
-* 1- echo svn checkout svn://svn.berlios.de/wolfpack/trunk/server > wp.bat
+* 1- echo git clone https://github.com/mbnunes/Wolfpack-Qt5.git > wp.bat
 
 Desta forma vocE poderar executar somente o wp.bat sem precisar digitar toda a linha de comando.
 
@@ -114,6 +115,12 @@ Para compilar o WP devemos antes executar o script '''configure.py''', se o Pyth
 
 Apos a execucao do configure.py, deveremos ir ao diretorio \boost que esta a um nivel a baixo usando os comandos: '''cd ..''' e depois '''cd boost''' dentro do diretorio boost executar '''qmake boost.pro''' e logo apos executar '''make''' apos oprocesso terminar devemos voltar ao diretorio build executando os seguintes comandos: '''cd ..''' e depois '''cd build''' e entao executar o comando: '''make''', prompt do DOS. Esse comando ira disparar a compilacao do WP.
 Alguns minutos se passarao ate que a compilacao termine. Caso tudo ocorra bem, no diretorio '''release''' estara o wolfpack.exe pronto para ser usado.
+
+=== Para Usuarios linux ===
+
+Usando o conda, eu executei o seguinte comando:
+
+'''python2.7 configure.py --qt-directory=~/Qt/5.5/5.5/gcc_64 --python-libraries=/home/myuser/miniconda3/envs/py27/lib/python2.7'''
 
 == Instalando o Wolfpack ==
 
@@ -133,10 +140,10 @@ Existem dois caminhos para o Visual Studio e um para o Visual Studio Express, pr
 ** 1- Instale o Visual Studio, marcando para instalar o Visual C++
 ** 2- Faca o donwload do Qt Opensource sem o MingW
 ** 3- Baixe o patch para a versao do seu QT em [http://sourceforge.net/project/showfiles.php?group_id=49109 Q../Free]. 
-** 4- Descompacte o Qt para '''C:\Qt\4.3.0''' (4.3.0 e a versao do Qt)
-** 5- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\4.3.0\'''
+** 4- Descompacte o Qt para '''C:\Qt\5.5.1''' (4.3.0 e a versao do Qt)
+** 5- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\5.5.1\'''
 ** 6- Execute o Prompt do Visual Studio normalmente o link esta em '''Menu Iniciar\Programas\Microsoft Visual Studio 2005\Visual Studio Tools\Visual Studio 2005 Command Prompt''' (E obrigatorio o uso do prompt do Visual Studio)
-** 7- Na pasta '''C:\Qt\4.3.0''' Execute: '''installpatch43.bat'''
+** 7- Na pasta '''C:\Qt\5.5.1''' Execute: '''installpatch43.bat'''
 ** 8- Depois, execute qconfigure msvc2005 -release -fast -qt-sql-sqlite2
 *** 8.1 - Para suporte ao MySql (O SDK do Mysql deve estar instalado em c:\Mysql) use: qconfigure msvc2005 -debug-and-release -fast -qt-sql-sqlite2 -qt-sql-mysql -I "C:\Mysql\include" -L "C:\Mysql\lib\opt"
 ** 9- Siga os passos da compilacao do Qt, caso ele peca alguma confirmacao responda sempre '''sim'''.
@@ -167,10 +174,10 @@ Para
 </div>
 ** 6- Faca o donwload do Qt Opensource sem o MingW
 ** 7- Baixe o patch para a versao do seu QT em [http://sourceforge.net/project/showfiles.php?group_id=49109 Q../Free]. 
-** 8- Descompacte o Qt para '''C:\Qt\4.3.0''' (4.3.0 e a versao do Qt)
-** 9- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\4.3.0\'''
+** 8- Descompacte o Qt para '''C:\Qt\5.5.1''' (4.3.0 e a versao do Qt)
+** 9- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\5.5.1\'''
 ** 10- Execute o Prompt do Visual Studio normalmente o link esta em '''Menu Iniciar\Programas\Microsoft Visual Studio 2005\Visual Studio Tools\Visual Studio 2005 Command Prompt''' (E obrigatorio o uso do prompt do Visual Studio)
-** 11- Na pasta '''C:\Qt\4.3.0''' Execute: '''installpatch42.bat'''
+** 11- Na pasta '''C:\Qt\5.5.1''' Execute: '''installpatch42.bat'''
 ** 12- Depois, execute qconfigure msvc2005 -release -fast -qt-sql-sqlite2
 *** 12.1 - Para suporte ao MySql (O SDK do Mysql deve estar instalado em c:\Mysql) use: qconfigure msvc2005 -debug-and-release -fast -qt-sql-sqlite2 -qt-sql-mysql -I "C:\Mysql\include" -L "C:\Mysql\lib\opt"
 ** 13- Siga os passos da compilacao do Qt, caso ele peca alguma confirmacao responda sempre '''sim'''.
@@ -184,9 +191,9 @@ Para facilitar a configuracao das variaveis de ambiente podemos modificar a arqu
 * As linhas a seguir devem ser colocadas preferencialmente no inicio do arquivo.
 
 <div style="background-color:#eeefef;border:1px solid #ffc9c9;margin:0.3em;padding:1em; color: black;">
-@SET QTDIR=C:\QT\4.3.0\
+@SET QTDIR=C:\QT\5.5.1\
 <br>
-@SET PATH=%PATH%;C:\QT\4.3.0\BIN
+@SET PATH=%PATH%;C:\QT\5.5.10\gcc_64\BIN
 <br>
 @SET QMAKESPEC=win32-msvc2005
 </div>
@@ -206,5 +213,5 @@ OBS: Esses passos foram baseados no Visual Studio 2005.
 ** Pode, entretando sera necessario executar um path para que o QT compile. Mais informacoes em [[Como_Compilar_o_Wolfpack#Compilando com Visual Studio ou Visual Studio Express ]]
 
 --[[User:LastKiller|LastKiller]] 22:30, 15 June 2007 (CEST)
---[[User:Mutilador|Mutilador]] 01:00, 01 mai 2011 (CEST) - LastUpdated
+--[[User:Mutilador|Mutilador]] 01:00, 12 set 2025 (CEST) - LastUpdated
 __NOTOC__ 
