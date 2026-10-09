@@ -1,218 +1,148 @@
 [[Category:How To pt-br]]
 
+= Como Compilar o Wolfpack (Qt 6 & Python 3) =
 
-= Como compilar o Wolfpack =
+Este guia detalha os procedimentos modernos para compilar o emulador de servidor '''Wolfpack''' atualizado para '''Qt 6''', '''Python 3''' e '''C++17/C++20''' utilizando '''CMake''', além de manter as instruções históricas para referência.
 
-Nesse HOWTO, nao iremos ver como podemos compilar o Wolfpack a partir do fonte (source) baixado via SVN.
+== Sumário ==
+* [[#Ambiente Moderno (Linux / Ubuntu / Debian)]]
+* [[#Pré-requisitos e Dependências]]
+* [[#Estrutura do Projeto]]
+* [[#Compilação Passo a Passo (CMake)]]
+* [[#Executando o Servidor]]
+* [[#Mudanças e Arquitetura da Migração (Qt 6 + Python 3)]]
+* [[#Instruções Históricas (Legado Qt 5.5 / Python 2.7 / MinGW)]]
 
-== Requisitos ==
+== Ambiente Moderno (Linux / Ubuntu / Debian) ==
 
-* C++ 11 ( caso use linux )
-* Precisamos ter antes de tudo o QT 5.5
+O servidor Wolfpack foi modernizado a partir de sua base legada (Qt 5.5 / Python 2.7) para suporte aos padrões atuais de desenvolvimento:
+
+* '''Sistema Operacional:''' Linux x86_64 (Ubuntu 22.04 / 24.04+, Debian 12+)
+* '''Compilador:''' GCC 13+ / GCC 15+ ou Clang equivalente (com suporte a C++17 e C++20)
+* '''Framework GUI/Network:''' Qt 6 (Qt 6.5 a Qt 6.10+)
+* '''Linguagem de Script:''' Python 3 (Python 3.10 até Python 3.14+)
+* '''Interoperabilidade C++/Python:''' Boost.Python (<code>libboost-python-dev</code> compilada para Python 3)
+* '''Sistema de Build:''' CMake 3.16+
+
+== Pré-requisitos e Dependências ==
+
+Para instalar todas as dependências de compilação em distribuições baseadas em Debian/Ubuntu, execute:
+
+<pre>
+sudo apt update
+sudo apt install -y \
+    build-essential \
+    cmake \
+    ninja-build \
+    qt6-base-dev \
+    qt6-tools-dev \
+    libboost-python-dev \
+    python3-dev \
+    zlib1g-dev
+</pre>
+
+=== Pacotes Explicados ===
+* '''build-essential''': Contém o compilador C++ (g++), make e ferramentas de compilação padrão.
+* '''cmake''' e '''ninja-build''': Sistema moderno de geração de build e compilador concorrente ultrarrápido.
+* '''qt6-base-dev''' e '''qt6-tools-dev''': Bibliotecas do núcleo do Qt 6 (Core, Gui, Widgets, Network, Sql) e ferramentas (moc, uic, rcc).
+* '''libboost-python-dev''': Vinculação de Boost.Python compatível com a versão instalada do Python 3.
+* '''python3-dev''': Cabeçalhos C (<code>Python.h</code>) e bibliotecas compartilhadas do interpretador Python 3 embutido.
+* '''zlib1g-dev''': Biblioteca de compressão necessária para descompressão de pacotes e arquivos de mapas/mul.
+
+== Estrutura do Projeto ==
+
+O repositório está organizado nos seguintes diretórios principais:
+* '''server/''': Código-fonte central do servidor Wolfpack.
+** '''src/''': Fontes em C++ do núcleo (rede, motor de jogo, C-API do Python, banco de dados).
+** '''release/''': Diretório de trabalho do servidor em tempo de execução contendo configurações (<code>wolfpack.xml</code>), dados (<code>world.bin</code>, <code>definitions/</code>), logs e scripts.
+** '''release/scripts/''': Todos os scripts dinâmicos de jogo em Python 3 (skills, spells, npcs, gumps, itens).
+** '''CMakeLists.txt''': Arquivo de configuração de build do CMake.
+* '''client/''': Código do cliente/ferramentas complementares.
+* '''gumps/''': Recursos de interface gráfica de jogo.
+
+== Compilação Passo a Passo (CMake) ==
+
+=== 1. Clonar o Repositório ===
+<pre>
+git clone -b feature/qt6-python3 https://github.com/mbnunes/Wolfpack-Qt5.git
+cd Wolfpack-Qt5/server
+</pre>
+
+=== 2. Configurar o Build com CMake ===
+Crie a pasta de compilação e gere os arquivos de build:
+<pre>
+cmake -B build_cmake -S . -DCMAKE_BUILD_TYPE=RelWithDebInfo
+</pre>
+''Dica: Para compilação otimizada sem símbolos de debug, use <code>-DCMAKE_BUILD_TYPE=Release</code>.''
+
+=== 3. Compilar os Executáveis ===
+Para compilar utilizando 4 processos concorrentes:
+<pre>
+cmake --build build_cmake -j4
+</pre>
+
+Ao término, dois executáveis serão gerados automaticamente na pasta <code>server/release/</code>:
+# '''wolfpack''': Servidor com interface gráfica Qt completa (janela com console, monitoramento de conexões e abas de status).
+# '''wolfpack-console''': Servidor em modo console headless, ideal para servidores dedicados, terminal Linux ou containers Docker.
+
+== Executando o Servidor ==
+
+Acesse a pasta <code>release</code> e inicie o executável desejado:
+
+=== Modo Console (Headless) ===
+<pre>
+cd release
+./wolfpack-console
+</pre>
+
+=== Modo Gráfico (GUI) ===
+<pre>
+cd release
+./wolfpack
+</pre>
+
+=== Portas Padrão de Rede ===
+O servidor abre automaticamente as seguintes portas para conexão:
+* '''Porta 2593:''' LoginServer (onde os clientes do Ultima Online autenticam login e senha).
+* '''Porta 2592:''' GameServer (onde o tráfego do mundo de jogo acontece após a seleção do shard).
+* '''Porta 2594:''' RemoteAdmin (administração remota do servidor).
+
+== Mudanças e Arquitetura da Migração (Qt 6 + Python 3) ==
+
+Durante a modernização para Qt 6 e Python 3.14, foram realizadas diversas melhorias fundamentais:
+
+# '''Build Moderno com CMake:''' Substituição definitiva dos antigos scripts <code>configure.py</code> (dependentes de Python 2) e <code>qmake</code> por <code>CMakeLists.txt</code> nativo com <code>AUTOMOC</code>, detecção dinâmica do Qt 6 e vinculação automática com <code>boost_python</code>.
+# '''C-API CPython 3:'''
+#* Atualização de <code>PyTypeObject</code> e <code>PyVarObject_HEAD_INIT</code>.
+#* Substituição de macros legadas <code>PyInt_*</code> por <code>PyLong_*</code> e <code>PyString_*</code> por <code>PyUnicode_*</code>.
+#* Remoção de <code>Py_FindMethod</code> e substituição por tabela <code>tp_methods</code> com delegação para <code>PyObject_GenericGetAttr</code>.
+#* Implementação de <code>tp_richcompare</code> para comparação de entidades do jogo.
+# '''Módulos e Submódulos <code>_wolfpack</code>:'''
+#* O pacote C++ <code>_wolfpack</code> foi adaptado com suporte a pacote Python 3 (<code>__path__</code>).
+#* Submódulos C++ (<code>_wolfpack.console</code>, <code>_wolfpack.time</code>, <code>_wolfpack.settings</code>, <code>_wolfpack.database</code>, <code>_wolfpack.sockets</code>, <code>_wolfpack.accounts</code>) agora são registrados diretamente no <code>sys.modules</code>.
+# '''Compatibilidade de Scripts Python 2 -> Python 3:'''
+#* Injeção automática no motor C++ de emulação para builtins legados: <code>unicode = str</code>, <code>xrange = range</code>, comparador <code>cmp</code> e tipos legados (<code>IntType</code>, <code>ListType</code>, etc.).
+#* Atualização dos métodos <code>.sort()</code> para usar chave de ordenação <code>key=...</code> em menus de criação e listas.
+#* Correção de ranges numéricos (<code>range(...)</code>) com desempacotamento de lista <code>[*range(...)]</code> em botânica, mineração e utilitários.
+#* Modernização de importações relativas (<code>from npc.playervendor import ...</code>).
+# '''Carregamento de Mundo Binário (<code>world.bin</code>):''' Correção na desserialização de nomes de tipos (<code>QString</code>) que continham caractere de terminação nula <code>\0</code>, restaurando a capacidade de carregar todos os 32.998+ objetos salvos no mundo sem perda de dados.
+
+== Instruções Históricas (Legado Qt 5.5 / Python 2.7 / MinGW) ==
+
+<div style="background-color:#f9f9f9;border:1px solid #ccc;margin:1em 0;padding:1em;color:#555;">
+''As instruções abaixo são mantidas apenas para fins de preservação histórica de como o projeto era compilado antigamente no Windows com MinGW / Visual Studio 2005.''
+
+=== Requisitos Antigos ===
+* MinGW ou Visual Studio 2005
+* Qt 5.5 (ou Qt 4.3 patch)
 * Python 2.7
-* MingW
-* Para instalar o Qt 5.5 no linux moderno: ( https://openssl-library.org/source/old/1.0.2/ )
+* SVN (Subversion)
 
-Para baixar o QT podemos ir na seguinte URL [https://download.qt.io/new_archive/qt/5.5/5.5.1/ QT Opensource] esta e a versao Opensource do QT, deve se pegar a versao para o compilador mingW: qt-win-opensource-4.3.0-mingw.exe ou maior.
-
-O Python pode ser baixado pelo site [http://www.python.org Python]
-
-Se voce pegar o QT para o mingw, nao e necessario fazer download do mesmo, de qualquer maniera o mingw pode ser encontrado em [http://www.mingw.org mingw]
-
-== Instalando o QT ==
-
-Executa-se o instalador, quando vier a opcao para localizar o mingw, marque a opcao de fazer o download do mingw : Download and Install minimal MinGW installation.
-Deixar as outras opcoes no padrao.
-Logo apos escolha um mirror, deve aparecer somente uam opcao e de next, com isso a instalacao ira baixar o minGW para sua maquina.
-Confirme as proxima perguntas.
-O QT ira se instalar, assim que for completada a instalacao devemos fazer mais alguns passos:
-
-* 1- Va para o prompt do DOS
-* 2- Execute: cd \QT\5.5
-* 3- Execute: configure -release -fast -plugin-sql-sqlite
-* 4- Apos uma serie de informacoes na tela execute o comando: mingw32-make.exe
-* 5- Espere para completar toda a compilacao do QT, isso demora um pouco dependendo do poder de processamento do seu computador. Assim que terminado passe para o proximo passo.
-
-'''OBS: A opcao -fast nao compila os exemplos to QT nem os tutoriais'''
-'''OBS: A opcao -plugin-sql-sqlite compila com suporte ao sqlite 3 ESSE PARAMETRO E OBRIGATÃ“RIO'''
-
-=== Problemas Possiveis ===
-
-Alguns problemas podem acontecer:
-
-* O '''MinGW''' nao estar no '''Path''' do sistema.
-* A variavel de sistema '''QMAKESPEC''' nao estar setada corretamente
-
-Para resolver esses problemas devemos setar o '''Path''' do sistema e a variavel '''QMAKESPEC'''. Usaremos como base o Windows XP:
-
-* 1- Ir me Painel de controle.
-* 2- Achar o icone: '''Sistema''' e abrir.
-* 3- Ir na Aba '''Avancado'''.
-* 4- Clicar no botao: '''Variaveis de Ambiente''''
-* 5- No quadrado '''Variaveis do sistema''' ache a variavel '''Path'''.
-* 6- Escolha ela e clique em edtiar.
-* 7- Na caixa de texto: '''Valor da variavel''' va ate o final da linha e escreva: ''';C:\mingw\bin''', '''ATENCAO''' o ''';''' deve ser colocado. De OK.
-* 8- Na caixa de cima, procure a variavel: '''QMAKESPEC''', verifica se ela esta setada para: '''win32-g++''' caso nao esteja, clique em editar e mude para '''win32-g++'''. Se a variavel nao existir, clique em '''Nova''', coloque o nome de '''QMAKESPEC''' e o valor para '''win32-g++'''
-
-Feito isso vocE poderar continuar a compilar o QT.
-Sai do prompt do DOS atual e entre novamente para as variaveis ficarem corretas.
-
-== Instalando o Python ==
-
-A instalação eu utilizei o miniconda ou conda, mas voce pode utilizar o venv tambem, instalar o Python 2.7.
-
-=== Configurando os Exports para Python 2.7 ===
-
-Provavelmente o MinGW nao devera ter os Exports do Python, isso nao acontece com o Python 2.4.x.
-Para resolver esse problema devemos seguir os passos seguintes:
-
-* 1- Verifica se em c:\mingw\bin existe o arquivo '''pexports.exe''' caso nao tenha vocE devera pega-lo em: [http://starship.python.net/crew/kernr/mingw32/pexports-0.42h.zip pexports 0.42h] e '''extrair''' o '''pexports.exe''' para c:\mingw\bin.
-* 2- Procure pelo arquivo python23.dll, ele deve estar '''c:\WINNT\system32''' ou '''c:\windows\system32'''.
-* 3- Entre via prompt do dos no diretorio c:\python23\libs
-* 4- Vamos assumir que o python23.dll esta em '''c:\winnt\system32''' e nos estamos em '''c:\python23\libs''' vamos executar os seguintes comandos:
-** 1- pexports c:\WINNT\system32\python23.dll > python23.def
-** 2- dlltool --dllname python23.dll --def python23.def --output-lib libpython23.a
-
-== Baixando os fontes e scripts via SVN ==
-
-Vamos seguir alguns passos para baixar os arquivos via SVN.
-
-=== Pegando o cliente de SVN ===
-
-Primeiramente devemos baixar o cliente SVN: [http://subversion.tigris.org/files/documents/15/25364/svn-1.2.3-setup.exe SVN 1.2.3] esta e a versao mais recente para Windows em 18/12/2005, para novas versoes ir em: [http://subversion.tigris.org SubVersion]
-Assim que o arquivo chegar, instale. Se vocE nao mudar o caminho padrao o client do SVN podera ser acessado pelo seguinte comando: C:\Arquivos de programas\Subversion\bin\svn
-
-=== Criando um diretorio (pasta) para os fontes  ===
-
-Crie um diretorio (pasta) na raiz Unidade C: chamada de "WPFonte", vocE pode usar qualquer nome em qualquer pasta mais para facilitar o uso dos comando e a localizacao, o melhor e ter esse diretorio criado na Unidade C:. 
-
-Exemplo: C:\WPFonte
-
-=== Pegando os fonte com o GIT ===
-
-Antes vamos para dentro do diretortio C:\WPFonte por prompt do DOS:
-
-* 1- Execute: C:
-* 2- Execute: CD \WPFonte
-
-A linha de comando para pegar os fontes e scripts do Wolfpack e '''git clone https://github.com/mbnunes/Wolfpack-Qt5.git'''.
-Porem sempre digitar todo esse comando e chato para isso vamos criar um arquivo Batch:
-
-Em prompt do DOS:
-* 1- echo git clone https://github.com/mbnunes/Wolfpack-Qt5.git > wp.bat
-
-Desta forma vocE poderar executar somente o wp.bat sem precisar digitar toda a linha de comando.
-
-Apos isso executamos o wp.bat, esse comando demorara um tempo ja que e a primeira vez que e executado, sera criada uma estrutura de diretorios contento o fonte, os script, mais ferramentas e outras coisas.
-
-=== Entendendo o que e cada diretorio ===
-
-Sera criado o diretorio '''server'''. Dentro dele teremos '''build''', '''docs''', '''release''', '''src''' e '''tools'''.
-Os mais importantes sao '''build''', '''release''' e '''src'''. Cada um deles contem, respesctivamente scripts para configuracao da compilacao, os scripts e o executavel gerado pela compilacao e os fontes do WP.
-
-== Compilando o Wolfpack ==
-
-Para compilar o WP devemos antes executar o script '''configure.py''', se o Python estiver instalado corretamente e somente necessario executar o comando em prompt do DOS: '''configure.py''', com o configure.py e possivel mudar algumas opcoes de compilacao mais nao iremos ve-las agora, o comando para isso e: '''configure.py --help'''. Para habilitar a traducao do emulador, digite '''configure.py --enable-translation'''.
-
-Apos a execucao do configure.py, deveremos ir ao diretorio \boost que esta a um nivel a baixo usando os comandos: '''cd ..''' e depois '''cd boost''' dentro do diretorio boost executar '''qmake boost.pro''' e logo apos executar '''make''' apos oprocesso terminar devemos voltar ao diretorio build executando os seguintes comandos: '''cd ..''' e depois '''cd build''' e entao executar o comando: '''make''', prompt do DOS. Esse comando ira disparar a compilacao do WP.
-Alguns minutos se passarao ate que a compilacao termine. Caso tudo ocorra bem, no diretorio '''release''' estara o wolfpack.exe pronto para ser usado.
-
-=== Para Usuarios linux ===
-
-Usando o conda, eu executei o seguinte comando:
-
-'''python2.7 configure.py --qt-directory=~/Qt/5.5/5.5/gcc_64 --python-libraries=/home/myuser/miniconda3/envs/py27/lib/python2.7'''
-
-== Instalando o Wolfpack ==
-
-Crie um diretorio '''C:\Wolfpack''' copie todo o conteudo do diretorio '''C:\WPFonte\server\release\'''.
-
-Feito isso, e so executar o seu wolfpack.exe
-
-Caso vocE esteja seguindo o tutorial Comecando com o Wolfpack, clique [[Come%C3%A7ando_com_o_Wolfpack#Configurando_o_Wolfpack]]para continuar de onde parou.
-
-== Compilando com Visual Studio ou Visual Studio Express ==
-
-O QT Opensource nao da suporte ao Visual Studio, mais exsite um patch que torna possivel usar o QT com o VS.
-Existem dois caminhos para o Visual Studio e um para o Visual Studio Express, primeiro vamos seguir os passos do Visual Studio:
-
-=== Visual Studio ===
-
-** 1- Instale o Visual Studio, marcando para instalar o Visual C++
-** 2- Faca o donwload do Qt Opensource sem o MingW
-** 3- Baixe o patch para a versao do seu QT em [http://sourceforge.net/project/showfiles.php?group_id=49109 Q../Free]. 
-** 4- Descompacte o Qt para '''C:\Qt\5.5.1''' (4.3.0 e a versao do Qt)
-** 5- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\5.5.1\'''
-** 6- Execute o Prompt do Visual Studio normalmente o link esta em '''Menu Iniciar\Programas\Microsoft Visual Studio 2005\Visual Studio Tools\Visual Studio 2005 Command Prompt''' (E obrigatorio o uso do prompt do Visual Studio)
-** 7- Na pasta '''C:\Qt\5.5.1''' Execute: '''installpatch43.bat'''
-** 8- Depois, execute qconfigure msvc2005 -release -fast -qt-sql-sqlite2
-*** 8.1 - Para suporte ao MySql (O SDK do Mysql deve estar instalado em c:\Mysql) use: qconfigure msvc2005 -debug-and-release -fast -qt-sql-sqlite2 -qt-sql-mysql -I "C:\Mysql\include" -L "C:\Mysql\lib\opt"
-** 9- Siga os passos da compilacao do Qt, caso ele peca alguma confirmacao responda sempre '''sim'''.
-** 10- Num determinado momento a instalacao do Qt informara que ja possivel compilar o Qt, para isso somente execute o comando '''nmake'''
-** 11- Terminado o processo de compilacao do Qt, falta a ainda definir as varavies de ambiente.
-
-=== Visual Studio Express ===
-
-** 1- Instale o Visual C++ Express.
-** 2- Faca o download do MicroSoft Plataform SDK.
-** 3- Execute a instalacao do PSDK marcando os seguintes pacotes a serem instalados: Microsoft Windows CORE SDK, Microsoft Web Workshop (IE) SDK, Microsoft Data Access Services (MDAC) SDK e Debugging Tools for Windowns.
-** 4- Siga a instalacao.
-** 5- Depois da instalacao pronta algumas modificacoes devem ser feitas:
-*** 5.1- Encontre o arquivo '''vsvars.bat''' no seu computador, normalmente ele esta em '''C:\Arquivos de programas\Microsoft Visual Studio 8\Common7\Tools''', ele pode estar com o nome de '''vsvars32.bat''' tambem.
-*** 5.2- Modifique as seguintes linhas do arquivo:
-<div style="background-color:#eeefef;border:1px solid #ffc9c9;margin:0.3em;padding:1em; color: black;">
-@set INCLUDE=C:\Arquivos de Programas\Microsoft Visual Studio 8\VC\INCLUDE;%INCLUDE%
-<br>
-Para
-<br>
-@set INCLUDE=C:\Arquivos de Programas\Microsoft Platform SDK\Include;C:\Arquivos de Programas\Microsoft Visual Studio 8\VC\INCLUDE;%INCLUDE%
-
-@set LIB=C:\Arquivos de Programas\Microsoft Visual Studio 8\VC\LIB;C:\Arquivos de Programas\Microsoft Visual Studio 8\SDK\v2.0\lib;%LIB%
-<br>
-Para
-<br>
-@set LIB=C:\Arquivos de Programas\Microsoft Platform SDK\LIB;C:\Arquivos de Programas\Microsoft Visual Studio 8\VC\LIB;C:\Arquivos de Programas\Microsoft Visual Studio 8\SDK\v2.0\lib;%LIB%
-</div>
-** 6- Faca o donwload do Qt Opensource sem o MingW
-** 7- Baixe o patch para a versao do seu QT em [http://sourceforge.net/project/showfiles.php?group_id=49109 Q../Free]. 
-** 8- Descompacte o Qt para '''C:\Qt\5.5.1''' (4.3.0 e a versao do Qt)
-** 9- Descompacte o Q../Free Patch na pasta do Qt '''C:\Qt\5.5.1\'''
-** 10- Execute o Prompt do Visual Studio normalmente o link esta em '''Menu Iniciar\Programas\Microsoft Visual Studio 2005\Visual Studio Tools\Visual Studio 2005 Command Prompt''' (E obrigatorio o uso do prompt do Visual Studio)
-** 11- Na pasta '''C:\Qt\5.5.1''' Execute: '''installpatch42.bat'''
-** 12- Depois, execute qconfigure msvc2005 -release -fast -qt-sql-sqlite2
-*** 12.1 - Para suporte ao MySql (O SDK do Mysql deve estar instalado em c:\Mysql) use: qconfigure msvc2005 -debug-and-release -fast -qt-sql-sqlite2 -qt-sql-mysql -I "C:\Mysql\include" -L "C:\Mysql\lib\opt"
-** 13- Siga os passos da compilacao do Qt, caso ele peca alguma confirmacao responda sempre '''sim'''.
-** 14- Num determinado momento a instalacao do Qt informara que ja possivel compilar o Qt, para isso somente execute o comando '''nmake'''
-** 15- Terminado o processo de compilacao do Qt, ja possivel setar as variaves de ambiente.
-
-== Variaves de Ambiente para o Visual Studio e Visual Studio Express ==
-
-Para facilitar a configuracao das variaveis de ambiente podemos modificar a arquivo '''vsvars.bat''' ou '''vsvars32.bat''' as modificacoes sao simples, serao adicionada todas as variaveis necessarias nesse arquivo:
-
-* As linhas a seguir devem ser colocadas preferencialmente no inicio do arquivo.
-
-<div style="background-color:#eeefef;border:1px solid #ffc9c9;margin:0.3em;padding:1em; color: black;">
-@SET QTDIR=C:\QT\5.5.1\
-<br>
-@SET PATH=%PATH%;C:\QT\5.5.10\gcc_64\BIN
-<br>
-@SET QMAKESPEC=win32-msvc2005
+=== Procedimento Legado ===
+# Executar <code>configure.py</code> na raiz do server.
+# Entrar na pasta <code>boost</code> e rodar <code>qmake boost.pro</code> e <code>make</code>.
+# Entrar na pasta <code>build</code> e rodar <code>make</code>.
 </div>
 
-Definidas as variavies ja e possivel compilar o Wolfpack, os passos serao os mesmo que compilar com o MingW porem trocando o comando '''make''' por '''nmake''' para seguir os passos da compilacao do wolfpack siga o link: [[Como_Compilar_o_Wolfpack#Compilando o Wolfpack]]
-
-OBS: Esses passos foram baseados no Visual Studio 2005.
-
-== FAQ ==
-
-* '''1- Quando executo ''make'' vem a mensagem de nome de arquivo ou comando invalido'''
-** O MinGW nao foi colocado no path do sistema operacional para isso siga os passos em [[Como_Compilar_o_Wolfpack#Problemas_Possiveis]]
-
-* '''2- No final da compilacao do Wolfpack varios erros aparecem na tela, muitos parecem ser relacionados com o Python.'''
-** Provavelmente os exports para o MinGW nao foram gerados, para resolver isso siga os passos em [[Como_Compilar_o_Wolfpack#Configurando_os_Exports_para_Python_2.3.x]]
-* '''3- Posso compilar com o Visual Studio ou Visual Studio Express?'''
-** Pode, entretando sera necessario executar um path para que o QT compile. Mais informacoes em [[Como_Compilar_o_Wolfpack#Compilando com Visual Studio ou Visual Studio Express ]]
-
---[[User:LastKiller|LastKiller]] 22:30, 15 June 2007 (CEST)
---[[User:Mutilador|Mutilador]] 01:00, 12 set 2025 (CEST) - LastUpdated
-__NOTOC__ 
+--[[User:Mutilador|Mutilador]] - Atualizado para Qt 6 & Python 3 (2026)
+__NOTOC__

@@ -1,0 +1,62 @@
+[[Category:How To en]]
+
+= How to Compile Wolfpack (Qt 6 & Python 3) =
+
+This guide explains how to compile the modern **Wolfpack** Ultima Online server emulator using **Qt 6**, **Python 3**, **C++17/C++20**, and **CMake**.
+
+== Requirements ==
+
+* '''Operating System:''' Linux x86_64 (Ubuntu 22.04 / 24.04+, Debian 12+)
+* '''Compiler:''' GCC 13+ / GCC 15+ or Clang (supporting C++17/C++20)
+* '''Framework:''' Qt 6 (Qt 6.5 to Qt 6.10+)
+* '''Scripting Engine:''' Python 3 (Python 3.10 to Python 3.14+)
+* '''C++/Python Interop:''' Boost.Python (<code>libboost-python-dev</code>)
+* '''Build System:''' CMake 3.16+
+
+== Install Dependencies (Ubuntu / Debian) ==
+
+<pre>
+sudo apt update
+sudo apt install -y \
+    build-essential \
+    cmake \
+    ninja-build \
+    qt6-base-dev \
+    qt6-tools-dev \
+    libboost-python-dev \
+    python3-dev \
+    zlib1g-dev
+</pre>
+
+== Compiling Step by Step ==
+
+=== 1. Clone the Repository ===
+<pre>
+git clone -b feature/qt6-python3 https://github.com/mbnunes/Wolfpack-Qt5.git
+cd Wolfpack-Qt5/server
+</pre>
+
+=== 2. Configure with CMake ===
+<pre>
+cmake -B build_cmake -S . -DCMAKE_BUILD_TYPE=RelWithDebInfo
+</pre>
+
+=== 3. Build ===
+<pre>
+cmake --build build_cmake -j4
+</pre>
+
+This generates two binaries inside <code>server/release/</code>:
+* '''wolfpack''': GUI server application with Qt status windows.
+* '''wolfpack-console''': Headless server for terminal / dedicated servers.
+
+== Running the Server ==
+
+<pre>
+cd release
+./wolfpack-console
+</pre>
+
+* Port 2593: LoginServer
+* Port 2592: GameServer
+* Port 2594: RemoteAdmin
